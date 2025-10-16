@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Deporte Favorito</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f9ff;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background-color: #0078d7;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+main {
+  padding: 20px;
+}
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+h1, h2 {
+  margin-top: 0;
+}
+input, select, textarea, button {
+  font-family: inherit;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #005fa3;
+}
+.deporte {
+  background-color: #e7f3ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏅 Mi Deporte Favorito</h1>
+  <p>Descubre información sobre tu deporte preferido</p>
+</header>
+
+<main>
+  <section>
+    <h2>Bienvenido</h2>
+    <p>Explora el mundo del deporte y aprende sobre la historia, reglas y beneficios del que más te gusta.</p>
+  </section>
+
+  <section>
+    <h2>Importancia de la Actividad Física</h2>
+    <p>La actividad física mejora la salud, fortalece los músculos, cuida el corazón y ayuda a mantener una mente sana y feliz.</p>
+  </section>
+
+  <section>
+    <h2>Selecciona un deporte</h2>
+    <select id="selectorDeporte" onchange="mostrarDeporte()">
+      <option value="">-- Elige un deporte --</option>
+      <option value="futbol">Fútbol</option>
+      <option value="baloncesto">Baloncesto</option>
+      <option value="natacion">Natación</option>
+      <option value="atletismo">Atletismo</option>
+      <option value="voleibol">Voleibol</option>
+      <option value="ciclismo">Ciclismo</option>
+    </select>
+    <div id="infoDeporte" class="deporte"></div>
+  </section>
+
+  <section>
+    <h2>Tu opinión</h2>
+    <p>Escribe cuál es tu deporte favorito o deja un comentario:</p>
+    <textarea id="comentario" rows="4" cols="40" placeholder="Escribe aquí..."></textarea><br><br>
+    <button onclick="guardarComentario()">Enviar</button>
+    <div id="comentariosGuardados" style="margin-top:10px;"></div>
+  </section>
+</main>
+
+<script>
+function mostrarDeporte() {
+  var d = document.getElementById("selectorDeporte").value;
+  var info = document.getElementById("infoDeporte");
+  if (d === "futbol") {
+    info.innerHTML = "<h3>⚽ Fútbol</h3><p><b>Historia:</b> Surgió en Inglaterra en el siglo XIX. Es el deporte más popular del mundo.</p><p><b>Reglas:</b> Dos equipos de 11 jugadores intentan marcar goles en la portería contraria sin usar las manos.</p><p><b>Beneficios:</b> Mejora la coordinación, el trabajo en equipo y la resistencia física.</p><p><b>Deportistas:</b> Lionel Messi, Cristiano Ronaldo, Marta.</p>";
+  } else if (d === "baloncesto") {
+    info.innerHTML = "<h3>🏀 Baloncesto</h3><p><b>Historia:</b> Inventado por James Naismith en 1891.</p><p><b>Reglas:</b> Dos equipos intentan encestar el balón en el aro del rival.</p><p><b>Beneficios:</b> Fortalece piernas y brazos, y mejora la agilidad.</p><p><b>Deportistas:</b> Michael Jordan, LeBron James.</p>";
+  } else if (d === "natacion") {
+    info.innerHTML = "<h3>🏊 Natación</h3><p><b>Historia:</b> Deporte practicado desde la antigüedad y presente en los primeros Juegos Olímpicos modernos.</p><p><b>Reglas:</b> Se compite por tiempo en diferentes estilos como crol, espalda o mariposa.</p><p><b>Beneficios:</b> Mejora la capacidad pulmonar y la fuerza muscular.</p><p><b>Deportistas:</b> Michael Phelps, Katie Ledecky.</p>";
+  } else if (d === "atletismo") {
+    info.innerHTML = "<h3>🏃 Atletismo</h3><p><b>Historia:</b> Una de las disciplinas más antiguas del deporte.</p><p><b>Reglas:</b> Incluye carreras, saltos y lanzamientos con normas específicas.</p><p><b>Beneficios:</b> Aumenta la velocidad, fuerza y resistencia.</p><p><b>Deportistas:</b> Usain Bolt, Florence Griffith Joyner.</p>";
+  } else if (d === "voleibol") {
+    info.innerHTML = "<h3>🏐 Voleibol</h3><p><b>Historia:</b> Creado en 1895 por William Morgan.</p><p><b>Reglas:</b> Dos equipos separados por una red intentan pasar el balón al campo contrario sin dejarlo caer.</p><p><b>Beneficios:</b> Mejora reflejos y coordinación.</p><p><b>Deportistas:</b> Giba, Karch Kiraly.</p>";
+  } else if (d === "ciclismo") {
+    info.innerHTML = "<h3>🚴 Ciclismo</h3><p><b>Historia:</b> Surgió en el siglo XIX. Es uno de los deportes más exigentes.</p><p><b>Reglas:</b> Competencias por tiempo y distancia en ruta, pista o montaña.</p><p><b>Beneficios:</b> Fortalece piernas y mejora la resistencia.</p><p><b>Deportistas:</b> Egan Bernal, Marianne Vos.</p>";
+  } else {
+    info.innerHTML = "";
+  }
+}
+
+function guardarComentario() {
+  var texto = document.getElementById("comentario").value;
+  if (texto.trim() === "") {
+    alert("Escribe un comentario antes de enviar.");
+    return;
+  }
+  var div = document.getElementById("comentariosGuardados");
+  var nuevo = document.createElement("p");
+  nuevo.textContent = "💬 " + texto;
+  div.appendChild(nuevo);
+  document.getElementById("comentario").value = "";
+}
+</script>
+
+</body>
+</html>
